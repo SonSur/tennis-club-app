@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Клуб любителей тенниса</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    header {
+      background: #3b82f6;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav {
+      display: flex;
+      background: #fff;
+      border-top: 1px solid #ddd;
+    }
+    nav button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      background: none;
+      font-size: 16px;
+    }
+    nav button.active {
+      color: #3b82f6;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>Клуб любителей тенниса</header>
+
+  <main id="content">
+    <!-- контент будет меняться через JS -->
+  </main>
+
+  <nav>
+    <button id="scheduleBtn" class="active">📅 Расписание</button>
+    <button id="newsBtn">📰 Новости</button>
+    <button id="aboutBtn">ℹ️ О клубе</button>
+  </nav>
+
+  <script>
+    const content = document.getElementById('content');
+    const buttons = document.querySelectorAll('nav button');
+
+    const pages = {
+      schedule: `
+        <div class="card">
+          <h3>Расписание тренировок</h3>
+          <p><b>Вторник, Четверг</b> — 19:00–21:00</p>
+          <p><b>Воскресенье</b> — 14:00–16:00</p>
+        </div>
+      `,
+      news: `
+        <div class="card">
+          <h3>Новости клуба</h3>
+          <ul>
+            <li>📢 Тренировка 26 октября перенесена на 16:30</li>
+            <li>🎾 Для новичков у нас есть тренер Буянто — обращайтесь к нему!</li>
+          </ul>
+        </div>
+      `,
+      about: `
+        <div class="card">
+          <h3>О клубе</h3>
+          <p>Наш клуб объединяет 50 любителей тенниса. Мы тренируемся три раза в неделю и рады новым участникам!</p>
+          <p>📍 Место тренировок: спорткомплекс «Дружба»</p>
+          <p>👤 Контакт: Агван (организатор)</p>
+        </div>
+      `
+    };
+
+    function showPage(page) {
+      content.innerHTML = pages[page];
+      buttons.forEach(btn => btn.classList.remove('active'));
+      document.getElementById(page + 'Btn').classList.add('active');
+    }
+
+    document.getElementById('scheduleBtn').onclick = () => showPage('schedule');
+    document.getElementById('newsBtn').onclick = () => showPage('news');
+    document.getElementById('aboutBtn').onclick = () => showPage('about');
+
+    // Показать страницу по умолчанию
+    showPage('schedule');
+  </script>
+</body>
+</html>
